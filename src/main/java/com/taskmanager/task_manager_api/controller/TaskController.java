@@ -1,7 +1,11 @@
 package com.taskmanager.task_manager_api.controller;
 
+import com.taskmanager.task_manager_api.dto.TaskMapper;
+import com.taskmanager.task_manager_api.dto.TaskRequestDto;
+import com.taskmanager.task_manager_api.dto.TaskResponseDto;
 import com.taskmanager.task_manager_api.model.Task;
 import com.taskmanager.task_manager_api.service.TaskService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,20 +22,26 @@ public class TaskController {
     }
 
     @GetMapping
-    public List<Task> getAllTasks() {
-        return taskService.getAllTasks();
-    }
-
-    @PostMapping
-    public Task createTask(@RequestBody Task task) {
-        return taskService.createTask(task);
+    public List<TaskResponseDto> getAllTasks() {
+        return taskService.getAllTasks()
+                .stream()
+                .map(TaskMapper::toDto)
+                .toList();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Task> getTask(@PathVariable Long id) {
+    public ResponseEntity<TaskResponseDto> getTask(@PathVariable Long id) {
         return taskService.getTaskById(id)
+                .map(TaskMapper::toDto)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PostMapping
+    public ResponseEntity<TaskResponseDto> createTask(
+            @RequestBody @Valid TaskRequestDto dto) {
+        Task task = taskService.createTask(TaskMapper.toEntity(dto));
+        return ResponseEntity.ok(TaskMapper.toDto(task));
     }
 
     @DeleteMapping("/{id}")
@@ -46,11 +56,12 @@ public class TaskController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Task> updateTask(
+    public ResponseEntity<TaskResponseDto> updateTask(
             @PathVariable Long id,
-            @RequestBody Task task) {
+            @RequestBody @Valid TaskRequestDto dto) {
 
-        return taskService.updateTask(id, task)
+        return taskService.updateTask(id, TaskMapper.toEntity(dto))
+                .map(TaskMapper::toDto)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
