@@ -6,7 +6,6 @@ public class TaskRequestDto {
 
     @NotBlank
     private String title;
-
     private boolean done;
 
     public String getTitle() {

@@ -11,10 +11,15 @@ public class TaskMapper {
     }
 
     public static TaskResponseDto toDto(Task task) {
-        return new TaskResponseDto(
-                task.getId(),
-                task.getTitle(),
-                task.isDone()
-        );
+        TaskResponseDto dto = new TaskResponseDto();
+        dto.setId(task.getId());
+        dto.setTitle(task.getTitle());
+        dto.setDone(task.isDone());
+
+        if (task.getUser() != null) {
+            dto.setUserId(task.getUser().getId());
+        }
+
+        return dto;
     }
 }

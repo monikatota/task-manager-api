@@ -39,9 +39,9 @@ public class TaskController {
 
     @PostMapping
     public ResponseEntity<TaskResponseDto> createTask(
-            @RequestBody @Valid TaskRequestDto dto) {
+            @Valid @RequestBody TaskRequestDto dto) {
         Task task = taskService.createTask(TaskMapper.toEntity(dto));
-        return ResponseEntity.ok(TaskMapper.toDto(task));
+        return ResponseEntity.status(201).body(TaskMapper.toDto(task));
     }
 
     @DeleteMapping("/{id}")
