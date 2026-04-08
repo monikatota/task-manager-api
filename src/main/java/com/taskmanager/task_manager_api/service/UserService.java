@@ -39,7 +39,6 @@ public class UserService {
         return userRepository.findById(id)
                 .map(user -> {
                     user.setUsername(updatedUser.getUsername());
-                    user.setTasks(updatedUser.getTasks());
                     return userRepository.save(user);
                 });
     }

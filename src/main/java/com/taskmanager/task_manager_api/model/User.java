@@ -2,6 +2,7 @@ package com.taskmanager.task_manager_api.model;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -25,7 +26,7 @@ public class User {
     and has no idea that Task already has a user_id column.
     So it creates an extra join table automatically */
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-    private List<Task> tasks;
+    private List<Task> tasks = new ArrayList<>();;
 
     public Long getId() {
         return id;
